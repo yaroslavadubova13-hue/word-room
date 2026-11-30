@@ -1,0 +1,49 @@
+{
+  "EuP1_rL9vKQ": {
+    "title": "British teens try Korean winter snacks",
+    "topic": "Food",
+    "minutes": 11,
+    "gaps": [
+      {"p": 27.6, "line": "You can buy these snacks for 30p, 50p ___.", "a": ["a pop"]},
+      {"p": 125.5, "line": "Get a big bite. Yeah. Get ___ in.", "a": ["stuck"]},
+      {"p": 149.2, "line": "It's like a big ___ full of flavour.", "a": ["pillow"]},
+      {"p": 157.4, "line": "Yeah, it's kind of ___.", "a": ["subtle"]},
+      {"p": 180.2, "line": "It's like tea. It's like a ___.", "a": ["broth"]},
+      {"p": 259.2, "line": "I've been ___ it like a pancake.", "a": ["devouring"]},
+      {"p": 325.2, "line": "Winter ___.", "a": ["warmer"]},
+      {"p": 360.6, "line": "It's squidgy on the inside and it's ___ on the outside.", "a": ["crispy"]},
+      {"p": 387.9, "line": "It was a bit hard to bite into and it's still a bit ___.", "a": ["chewy"]},
+      {"p": 455.3, "line": "It's like fish and chip ___.", "a": ["batter"]},
+      {"p": 467.4, "line": "Now you're ___.", "a": ["talking"]},
+      {"p": 494.5, "line": "I could eat 10 of these back to ___.", "a": ["back"]},
+      {"p": 556.2, "line": "Oh, that's so ___.", "a": ["dreamy"]},
+      {"p": 605.4, "line": "Oh my ___.", "a": ["days"]}
+    ],
+    "say": [
+      "Describe a snack you love. Is it crispy, chewy, squidgy or savoury?",
+      "Which snack from the video would you try first, and why?"
+    ]
+  },
+  "skTCj4Ctq6Y": {
+    "title": "Is the Harry Potter Studio Tour worth it?",
+    "topic": "Travel",
+    "minutes": 16,
+    "gaps": [
+      {"p": 9.6, "line": "This spot definitely delivers on the ___ factor.", "a": ["wow"]},
+      {"p": 20.9, "line": "Is the Harry Potter Studio Tour still ___ visiting this year?", "a": ["worth"]},
+      {"p": 64.4, "line": "You need to book this way in ___ as it does sell out.", "a": ["advance"]},
+      {"p": 75.9, "line": "After that you can go at your own ___.", "a": ["pace"]},
+      {"p": 107.1, "line": "I didn't feel too ___ here, though.", "a": ["rushed"]},
+      {"p": 211.9, "line": "You can see a ___ of Hagrid's hut.", "a": ["replica"]},
+      {"p": 297.0, "line": "This is ___.", "a": ["spooky"]},
+      {"p": 448.0, "line": "I'm ___.", "a": ["underwhelmed"]},
+      {"p": 460.5, "line": "___ on the donut.", "a": ["pass"]},
+      {"p": 690.9, "line": "The best part about all these shops is the attention to ___.", "a": ["detail"]},
+      {"p": 813.0, "line": "We had about 45 minutes to ___.", "a": ["kill"]}
+    ],
+    "say": [
+      "Tell me about a place you visited that was worth it, or not worth it.",
+      "Were you ever underwhelmed or blown away on a trip? What happened?"
+    ]
+  }
+}
