@@ -45,5 +45,29 @@
       "Tell me about a place you visited that was worth it, or not worth it.",
       "Were you ever underwhelmed or blown away on a trip? What happened?"
     ]
+  },
+  "Rh8kUdyUO08": {
+    "title": "Too Indian for Norway (stand-up)",
+    "topic": "Travel",
+    "minutes": 17,
+    "gaps": [
+      {"p": 12.0, "line": "I did, in 2022, a road ___ in Norway.", "a": ["trip"]},
+      {"p": 50.0, "line": "I'm not ___ this up.", "a": ["making"]},
+      {"p": 54.6, "line": "Sometimes the speed ___ is 100…", "a": ["limit"]},
+      {"p": 57.0, "line": "…but sometimes out of ___ it becomes 70.", "a": ["nowhere"]},
+      {"p": 357.5, "line": "…you can ___ the cop.", "a": ["bribe"]},
+      {"p": 486.0, "line": "I ___ it out.", "a": ["figured"]},
+      {"p": 490.8, "line": "In this app, you ___ up, create an account.", "a": ["sign"]},
+      {"p": 749.5, "line": "Aspiration in India is ___ in Norway.", "a": ["punishment"]},
+      {"p": 826.0, "line": "The answer is always, ___, yes.", "a": ["invariably"]},
+      {"p": 848.5, "line": "…keep the ___ inside us.", "a": ["chaos"]},
+      {"p": 935.0, "line": "It's high ___ adventure sport.", "a": ["stakes"]},
+      {"p": 984.0, "line": "He's finally made up his ___.", "a": ["mind"]},
+      {"p": 989.5, "line": "The cow ___ up midway.", "a": ["gives"]}
+    ],
+    "say": [
+      "Tell me about a road trip or journey you remember. What surprised you?",
+      "What is driving like in your city? Would a visitor find it calm or chaotic?"
+    ]
   }
 }

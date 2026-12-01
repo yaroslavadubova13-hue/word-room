@@ -10,7 +10,7 @@ const T = {
     allDone: "All done for today", allDoneSub: "Your next words come back tomorrow. Want more?",
     extra: "Extra practice", learning: "learning", known: "known", newW: "new",
     videos: "Videos for you", myWords: "My words", settings: "Settings", back: "Back",
-    meet: "New phrase", choose: "Choose the phrase", type: "Write the phrase", fix: "Fix your mistake", meaning: "What does it mean?",
+    meet: "New phrase", choose: "Choose the phrase", type: "Write the phrase", fix: "Fix your mistake", gram: "Grammar check", meaning: "What does it mean?",
     gotIt: "I've got it", word: "Word", sentence: "Sentence", check: "Check", next: "Next", choices: "Give me choices", hear: "Listen",
     almost: "Almost! Check the spelling.", tryAgain: "Not quite. Here's a hint:", answerIs: "The answer:",
     copyIt: "Type it once to remember it.", great: "Yes!", lastTime: "Last time you wrote:",
@@ -35,7 +35,7 @@ const T = {
     allDone: "C'est fini pour aujourd'hui", allDoneSub: "Les prochains mots reviennent demain. Encore un peu ?",
     extra: "Entraînement en plus", learning: "en cours", known: "acquis", newW: "nouveaux",
     videos: "Vidéos pour toi", myWords: "Mes mots", settings: "Réglages", back: "Retour",
-    meet: "Nouvelle expression", choose: "Choisis l'expression", type: "Écris l'expression", fix: "Corrige ton erreur", meaning: "Ça veut dire quoi ?",
+    meet: "Nouvelle expression", choose: "Choisis l'expression", type: "Écris l'expression", fix: "Corrige ton erreur", gram: "Grammaire", meaning: "Ça veut dire quoi ?",
     gotIt: "C'est bon", word: "Mot", sentence: "Phrase", check: "Vérifier", next: "Suivant", choices: "Propose-moi des choix", hear: "Écouter",
     almost: "Presque ! Vérifie l'orthographe.", tryAgain: "Pas tout à fait. Un indice :", answerIs: "La réponse :",
     copyIt: "Écris-la une fois pour la retenir.", great: "Oui !", lastTime: "La dernière fois, tu as écrit :",
@@ -331,9 +331,9 @@ function mcScreen(it, kind, body, opts, right, practiceOnly, hint) {
 }
 function cardType(it) { typeScreen(it, L.type, `<p class="ex">${exampleHTML(it, "input")}</p><p class="mean">${esc(it.m)}</p>`, it.ans.map(a => [a]), () => letterHint(it.ans[0])); }
 function cardFix(it) {
-  const body = `<p class="was">${esc(L.lastTime)} <s>${esc(it.w)}</s></p>
+  const body = (it.w ? `<p class="was">${esc(L.lastTime)} <s>${esc(it.w)}</s></p>` : "") + `
     <p class="ex">${esc(it.q).replace("___", `<input class="gap" data-k="0" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap" size="${Math.max(5, it.a[0].length)}">`)}</p>`;
-  typeScreen(it, L.fix, body, [it.a], () => it.tip);
+  typeScreen(it, it.w ? L.fix : L.gram, body, [it.a], () => it.tip);
 }
 /* typing: hint after 1st miss, answer after 2nd. "Give me choices" turns it into multiple choice. */
 function typeScreen(it, kind, body, answers, hintFn) {
@@ -348,7 +348,12 @@ function typeScreen(it, kind, body, answers, hintFn) {
   $("#ch").onclick = () => {
     const right = answers.map(a => String(a[0]).split("|")[0]).join(" … ");
     const pool = it.t === "fix" ? shuffle(D.items.filter(x => x.t === "fix" && x.id !== it.id).map(x => x.a[0])).filter(x => x !== right && x.split(" ").length === right.split(" ").length && x.split("|")[0] === x) : distractors(it, 3, x => x.ans.join(" … "));
-    const mine = it.t === "fix" && it.w !== "(empty)" ? it.w : pool[0];
+    if (it.t === "fix") {
+      const base = ((it.q.match(/\(([^)/]+)\)/) || [])[1] || "").trim();   // "(know)" → "know": the typical wrong form
+      if (base && norm(base) !== norm(right)) pool.unshift(base);
+      if (pool.length < 2) pool.push(...shuffle(D.items.filter(x => x.t === "fix" && x.id !== it.id).map(x => x.a[0])).filter(x => x !== right && !pool.includes(x)));
+    }
+    const mine = it.t === "fix" && it.w && it.w !== "(empty)" ? it.w : pool[0];
     const opts = shuffle([right, mine, pool[1] || pool[2]].filter(Boolean).filter((v, i, a) => a.findIndex(x => norm(x) === norm(v)) === i));
     mcScreen(it, kind, body.replace(/<input[^>]*>/g, '<span class="blank">&nbsp;</span>'), opts, right, false, hintFn());
   };
