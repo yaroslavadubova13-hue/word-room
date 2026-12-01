@@ -601,8 +601,17 @@ app.addEventListener("click", e => {
   else if (a === "video") video(b.dataset.id);
 });
 
+function askCode(wrong) {
+  app.innerHTML = `<div class="wrap">${top(brand())}<h1>Word Room</h1>
+    <p class="sub">${wrong ? "This code didn't work. Check it and try again." : esc(T.en.noCode)}</p>
+    <div class="card"><label for="cd">Your code</label>
+    <p class="ex"><input id="cd" class="gap" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. ab12cd3"></p>
+    <div class="actions"><button class="btn primary" id="go">Open my page</button></div></div></div>`;
+  const inp = $("#cd"), go = () => { const v = inp.value.trim().replace(/[^a-z0-9]/gi, ""); if (v) location.href = location.pathname + "?s=" + v; };
+  $("#go").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); go(); } }; inp.focus();
+}
 async function boot() {
-  if (!code) { app.innerHTML = `<div class="wrap">${top(brand())}<h1>Word Room</h1><p class="sub">${esc(T.en.noCode)}</p></div>`; return; }
+  if (!code) return askCode();
   try {
     const [d, v] = await Promise.all([
       fetch(`data/${code}.json`, { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); }),
@@ -610,10 +619,10 @@ async function boot() {
     ]);
     D = d; VID = v;
   } catch {
-    app.innerHTML = `<div class="wrap">${top(brand())}<h1>Word Room</h1><p class="sub">${esc(T.en.noCode)}</p></div>`; return;
+    localStorage.removeItem("wr:last"); return askCode(true);
   }
   localStorage.setItem("wr:last", code);
-  if (qs.get("s")) history.replaceState(null, "", location.pathname);
+  if (qs.get("s") !== code) history.replaceState(null, "", location.pathname + "?s=" + code);   // keep the code in the link (sharing, bookmarks, home screen)
   L = T[D.ui] || T.en;
   document.documentElement.lang = D.ui || "en";
   loadState(); prepItems(); applySettings(); home();

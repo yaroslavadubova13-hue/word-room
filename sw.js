@@ -1,5 +1,5 @@
 // Offline support: the app shell is cached; student data is fetched fresh when online.
-const C = "wr-v2", SHELL = ["./", "index.html", "style.css", "app.js", "manifest.json", "icon.svg"];
+const C = "wr-v3", SHELL = ["./", "index.html", "style.css", "app.js", "manifest.json", "icon.svg"];
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
