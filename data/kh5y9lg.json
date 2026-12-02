@@ -113,6 +113,25 @@
     {"t":"fix","q":"How did you get ___ teaching road rage?","a":["into"],"tip":"get INTO something = start doing it.","src":"Calm in 60 Seconds","d":"2026-10-08"},
     {"t":"fix","q":"I have a little time to kill ___ my next client.","a":["before"],"tip":"time to kill BEFORE something.","src":"Calm in 60 Seconds","d":"2026-10-08"},
     {"t":"fix","q":"Don't take it out ___ the other drivers.","a":["on"],"tip":"take it out ON someone.","src":"Calm in 60 Seconds","d":"2026-10-08"},
-    {"t":"fix","q":"I got stuck ___ a very slow bus.","a":["behind"],"tip":"stuck BEHIND a slow vehicle.","src":"Calm in 60 Seconds","d":"2026-10-08"}
+    {"t":"fix","q":"I got stuck ___ a very slow bus.","a":["behind"],"tip":"stuck BEHIND a slow vehicle.","src":"Calm in 60 Seconds","d":"2026-10-08"},
+    {"c":"genuine leather","m":"real leather, not a cheap copy","e":"Is this bag [[genuine leather]] or plastic?","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"an antique","m":"an old object that is often worth a lot of money","e":"This clock is [[an antique]]. It's over 100 years old.","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"give someone a discount","m":"make the price lower for someone","e":"Could you [[give me a discount]] if I pay in cash?","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"a fixed price","m":"a price you can't change by bargaining","e":"Sorry, it's [[a fixed price]]. No bargaining.","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"sold out","m":"all sold, so there are none left","e":"The cheap boots were [[sold out]] by ten o'clock.","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"a famous brand","m":"a well-known company name on a product","e":"I don't care about [[famous brands]]. I just want good quality.","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"make a profit","m":"earn more money than you spent","e":"If I sell it for ten dollars, I won't [[make a profit]].","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"make a loss","m":"lose money when you sell something","e":"If I let you have it for that, I'll [[make a loss]]!","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"I'll do you a deal","m":"I'll give you a special lower price","e":"Buy two and [[I'll do you a deal]].","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"Is that the best price you can do?","m":"a polite way to ask for a lower price","e":"Forty dollars? [[Is that the best price you can do?]]","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"Can't you go a bit lower?","m":"please make the price a little cheaper","e":"It's lovely, but [[can't you go a bit lower?]]","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"Take it or leave it.","m":"this is my last offer, say yes or no","e":"Thirty dollars. [[Take it or leave it.]]","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"I can't go any lower","m":"I can't make the price cheaper","e":"[[I can't go any lower]] than that, I'm afraid.","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"c":"as long as","m":"only if","e":"I'll buy the boots [[as long as]] they're in the sale.","src":"Black Friday & the Christmas Wishlist","d":"2026-11-26"},
+    {"c":"in case","m":"to be ready if something happens","e":"Take your own bag [[in case]] they charge for plastic ones.","src":"Black Friday & the Christmas Wishlist","d":"2026-11-26"},
+    {"c":"click-and-collect","m":"you buy online and pick it up in the shop","e":"I ordered the jumper online and used [[click-and-collect]].","src":"Black Friday & the Christmas Wishlist","d":"2026-11-26"},
+    {"t":"fix","q":"If we had more time, we would ___ (go) to the Christmas market.","a":["go"],"tip":"After would, use the base form of the verb: would go, would buy.","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"t":"fix","q":"If he'd been careful, he wouldn't have ___ (break) it.","a":["broken"],"tip":"would have + past participle (the third form): broken, gone, bought.","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
+    {"t":"fix","q":"I'll call you as soon as I ___ (find) the perfect present.","a":["find","'ve found","have found"],"tip":"After as soon as / when / until with future meaning, no will: use the present.","src":"Black Friday & the Christmas Wishlist","d":"2026-11-26"}
   ]
 }
