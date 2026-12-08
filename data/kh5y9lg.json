@@ -132,6 +132,20 @@
     {"c":"click-and-collect","m":"you buy online and pick it up in the shop","e":"I ordered the jumper online and used [[click-and-collect]].","src":"Black Friday & the Christmas Wishlist","d":"2026-11-26"},
     {"t":"fix","q":"If we had more time, we would ___ (go) to the Christmas market.","a":["go"],"tip":"After would, use the base form of the verb: would go, would buy.","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
     {"t":"fix","q":"If he'd been careful, he wouldn't have ___ (break) it.","a":["broken"],"tip":"would have + past participle (the third form): broken, gone, bought.","src":"Black Friday & the Christmas Wishlist","d":"2026-12-02"},
-    {"t":"fix","q":"I'll call you as soon as I ___ (find) the perfect present.","a":["find","'ve found","have found"],"tip":"After as soon as / when / until with future meaning, no will: use the present.","src":"Black Friday & the Christmas Wishlist","d":"2026-11-26"}
+    {"t":"fix","q":"I'll call you as soon as I ___ (find) the perfect present.","a":["find","'ve found","have found"],"tip":"After as soon as / when / until with future meaning, no will: use the present.","src":"Black Friday & the Christmas Wishlist","d":"2026-11-26"},
+    {"c":"be intertwined with","m":"be closely connected with something, hard to separate","e":"In this city, food [[is intertwined with]] history.","src":"Our chat","d":"2026-12-08"},
+    {"c":"a soft plushie","m":"a soft toy, often an animal","e":"She won [[a soft plushie]] at the Christmas fair.","src":"Our chat","d":"2026-12-08"},
+    {"c":"bake gingerbread cookies","m":"make sweet, spicy Christmas biscuits in the oven","e":"The kitchen smells amazing when we [[bake gingerbread cookies]].","src":"Our chat","d":"2026-12-08"},
+    {"c":"decorate a gingerbread house","m":"put icing and sweets on a little house made of spicy biscuit","e":"We used white icing to [[decorate a gingerbread house]].","src":"Our chat","d":"2026-12-08"},
+    {"c":"a wooden nutcracker","m":"a Christmas figure like a toy soldier; some can open nuts","e":"There's [[a wooden nutcracker]] next to the Christmas tree.","src":"Our chat","d":"2026-12-08"},
+    {"c":"a candy cane","m":"a hard red-and-white sweet shaped like a walking stick","e":"He hung [[a candy cane]] on the Christmas tree.","src":"Our chat","d":"2026-12-08"},
+    {"c":"a claw clip","m":"a hair clip that opens and closes like a claw","e":"I put my hair up with [[a claw clip]] when I cook.","src":"Our chat","d":"2026-12-08"},
+    {"c":"an insulated bottle","m":"a bottle that keeps drinks hot or cold for hours","e":"My tea stays hot all day in [[an insulated bottle]].","src":"Our chat","d":"2026-12-08"},
+    {"c":"a carton of heavy cream","m":"a box of thick cream (American English; similar to British double cream)","e":"The American recipe says: add [[a carton of heavy cream]].","src":"Our chat","d":"2026-12-08"},
+    {"c":"whip the whipping cream","m":"beat this cream with a whisk until it is light and thick","e":"[[Whip the whipping cream]] and put it on the hot chocolate.","src":"Our chat","d":"2026-12-08"},
+    {"c":"a spoonful of double cream","m":"a little very thick cream (British English)","e":"I'd love [[a spoonful of double cream]] on my apple pie.","src":"Our chat","d":"2026-12-08"},
+    {"c":"pour single cream over","m":"put thin cream on food (British English); you can't whip it","e":"[[Pour single cream over]] the strawberries just before you serve them.","src":"Our chat","d":"2026-12-08"},
+    {"c":"stir in some cooking cream","m":"mix in cream that is made for hot sauces and soups","e":"To finish the pasta sauce, [[stir in some cooking cream]].","src":"Our chat","d":"2026-12-08"},
+    {"c":"a silk nightgown","m":"a long, loose, silky dress that you sleep in","e":"She found [[a silk nightgown]] in the sale.","src":"Our chat","d":"2026-12-08"}
   ]
 }
