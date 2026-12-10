@@ -173,6 +173,8 @@
     {"t":"fix","q":"How long ___ to get to the airport? (it / take)","w":"is it take","a":["does it take"],"tip":"A general fact: present simple question, does + it + take.","src":"Road rage","d":"2026-10-02"},
     {"t":"fix","q":"The traffic in our city ___ worse and worse. (get)","w":"gets","a":["is getting","'s getting"],"tip":"A change that is happening these days: present continuous.","src":"Road rage","d":"2026-10-02"},
     {"t":"fix","q":"Something ___ strange. Is there a petrol leak? (smell)","w":"is smelling","a":["smells"],"tip":"smell, taste, see are state verbs here: present simple.","src":"Road rage","d":"2026-10-02"},
-    {"t":"fix","q":"Oh no! We ___ the ferry! (just / miss)","w":"just have missed","a":["have just missed","'ve just missed"],"tip":"Word order: have + just + past participle.","src":"Road rage","d":"2026-10-02"}
+    {"t":"fix","q":"Oh no! We ___ the ferry! (just / miss)","w":"just have missed","a":["have just missed","'ve just missed"],"tip":"Word order: have + just + past participle.","src":"Road rage","d":"2026-10-02"},
+    {"c":"wear a bow tie","m":"wear a short tie tied in a bow at the neck","e":"He [[wore a bow tie]] to the office Christmas party.","src":"Our chat","d":"2026-12-10"},
+    {"c":"a miraculous icon","m":"a holy picture that people believe can work miracles","e":"Visitors queue to see [[a miraculous icon]] in the old monastery.","src":"Our chat","d":"2026-12-10"}
   ]
 }
