@@ -188,7 +188,7 @@ function buildSession(extra) {
 }
 /* mix word cards and mistake cards so the new ones are not all the same type */
 function interleave(list) {
-  const w = list.filter(i => i.t === "w"), f = list.filter(i => i.t === "fix"), out = [];
+  const w = list.filter(i => i.t === "w"), f = list.filter(i => i.t === "fix").sort((a, b) => !!b.w - !!a.w), out = []; // their own mistakes first
   while (w.length || f.length) { if (w.length) out.push(w.shift()); if (w.length) out.push(w.shift()); if (f.length) out.push(f.shift()); }
   return out;
 }
@@ -426,19 +426,21 @@ function typeScreen(it, kind, body, answers, hintFn, field) {
 /* a grammar card as a finished sentence: "If I ___ (know)…" + "had known" → "If I had known…" */
 function fullFix(it, form) {
   return it.q.replace("___", String(form).trim()).replace(/\s*\([^)]*\)/g, "").replace(/\s+'(ll|m|s|ve|re|d)\b/g, "'$1").replace(/\s{2,}/g, " ").trim()
-    .replace(/(^|[.!?]\s+)([a-zà-ÿ])/g, (_, a, b) => a + b.toUpperCase());
+    .replace(/(^|[.!?]\s+)(['"“‘]?)([a-zà-ÿ])/g, (_, a, q, b) => a + q + b.toUpperCase());
 }
 const sentence = it => it.t === "fix" ? fullFix(it, it.a[0]) : plain(it);
 /* wrong options for a grammar card: her own old mistake, the bare verb, then other answers of the same length */
 function wrongForms(it) {
   const ok = it.a.flatMap(a => String(a).split("|")).map(norm), right = it.a[0];
-  const base = ((it.q.match(/\(([a-z][^)/]*)\)/) || [])[1] || "").trim();
+  const cue = (it.q.match(/\(([^)]+)\)/) || [])[1] || "";
+  const base = cue === cue.toLowerCase() || cue === cue.toUpperCase() ? cue.toLowerCase().replace(/\s*\/\s*/g, " ") : ""; // "(not / wear)" → "not wear"
   const verb = x => /\([a-z]/.test(x.q); // verb cards get verb forms, preposition cards get prepositions
   const rest = shuffle(D.items.filter(x => x.t === "fix" && x.id !== it.id)).sort((x, y) => (verb(y) === verb(it)) - (verb(x) === verb(it))).map(x => x.a[0].split("|")[0]);
   const len = s => s.split(" ").length, out = [];
-  [it.w && it.w !== "(empty)" ? it.w : "", base, ...rest.filter(x => len(x) === len(right)), ...rest].forEach(x => {
-    if (x && !ok.includes(norm(x)) && !out.some(o => norm(o) === norm(x))) out.push(x);
-  });
+  const add = x => { if (x && !ok.includes(norm(x)) && !out.some(o => norm(o) === norm(x))) out.push(x); };
+  add(it.w !== "(empty)" ? it.w : ""); (it.x || [base]).forEach(add); // x = wrong options written by hand
+  if (out.length) return out; // another card's answer could make a correct sentence here, so only real mistakes
+  [...rest.filter(x => len(x) === len(right)), ...rest].forEach(add);
   return out;
 }
 /* grammar, day 1: judge whole sentences */
