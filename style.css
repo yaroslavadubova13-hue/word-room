@@ -129,3 +129,22 @@ h2{font-weight:500;font-size:1.15rem;margin:34px 0 12px}
 .rec{width:12px;height:12px;border-radius:50%;background:#C0392B;display:inline-block;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.3}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 30-day challenge */
+.ch .sub{margin:0 0 16px;font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.step{border:1.5px solid var(--line);border-radius:14px;padding:10px;line-height:1.35;color:var(--soft)}
+.step.on{border-color:var(--acc);background:var(--acc-soft);color:var(--ink)}
+.step b{display:block;font-weight:500;font-size:.95rem}
+.step span,.step i{display:block;font-size:.8rem;font-style:normal}
+.badges{display:flex;gap:8px;margin-top:18px}
+.badge{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--soft);font-size:.9rem}
+.badge.got{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+/* sentence builder */
+.built{min-height:3.4em;margin:16px 0;padding:10px 14px;border-radius:14px;background:var(--acc-soft);font-size:1.15rem;white-space:pre-wrap}
+.pieces{display:flex;flex-wrap:wrap;gap:8px}
+.piece{min-height:48px;padding:0 16px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);font-size:1.05rem}
+.piece:hover{border-color:var(--acc)}
+.piece:disabled{opacity:.25;cursor:default}
+.btn:disabled{opacity:.5;cursor:default}
+.say.ns{background:transparent;color:var(--soft);text-decoration:underline}

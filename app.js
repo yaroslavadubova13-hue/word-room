@@ -28,6 +28,13 @@ const T = {
     normal: "Normal", wide: "Wide", light: "Light", cream: "Cream", dark: "Dark", on: "On", off: "Off",
     reset: "Reset my progress", resetQ: "Reset all your progress on this device?",
     noCode: "Ask your teacher for your personal link.", from: "From:", fixLbl: "mistake",
+    day: n => `Day ${n}`, chTitle: "30-day memory challenge", chSub: "Each phrase comes back on these days, with a new task every time.",
+    stage: ["Choose", "Build", "Listen", "Write", "Recall", "Speak"], wait: n => `${n} here`,
+    badge: (n, next) => next ? `You practised on ${n} ${n === 1 ? "day" : "days"}. Next badge: ${next} days.` : `You practised on ${n} days. All badges done!`,
+    build: "Build the sentence", buildSub: "Tap the words in the right order.", undo: "Undo", listen: "Listen and write", listenSub: "Press Listen. Write the part you hear.", noSound: "I can't listen now",
+    recall: "Remember the phrase", starts: (a, n) => `Starts with “${a}”, ${n} ${n === 1 ? "word" : "words"}`, pick: "Which sentence is right?", rule: "Which rule is it?",
+    use: "Say it", useW: "Do you remember the phrase? Say it in your own sentence. A true or invented one is fine.", useF: "Say the whole sentence out loud. Then make your own sentence with the same grammar.",
+    reveal: "Show the phrase", revealF: "Show the sentence", useAgain: "Compare. Now say your sentence again and add one more detail.", used: "I said it well", notYet: "Not yet",
   },
   fr: {
     hi: n => `Bonjour, ${n}`, todaySub: "Les mots de nos cours, un peu chaque jour.",
@@ -53,6 +60,13 @@ const T = {
     normal: "Normal", wide: "Large", light: "Clair", cream: "Crème", dark: "Sombre", on: "Oui", off: "Non",
     reset: "Effacer ma progression", resetQ: "Effacer toute ta progression sur cet appareil ?",
     noCode: "Demande ton lien personnel à ta prof.", from: "Leçon :", fixLbl: "erreur",
+    day: n => `Jour ${n}`, chTitle: "Défi mémoire de 30 jours", chSub: "Chaque expression revient ces jours-là, avec un nouvel exercice à chaque fois.",
+    stage: ["Choisir", "Construire", "Écouter", "Écrire", "Retrouver", "Parler"], wait: n => `${n} ici`,
+    badge: (n, next) => next ? `Jours d'entraînement : ${n}. Prochain badge : ${next} jours.` : `Jours d'entraînement : ${n}. Tous les badges sont gagnés !`,
+    build: "Construis la phrase", buildSub: "Touche les mots dans le bon ordre.", undo: "Annuler", listen: "Écoute et écris", listenSub: "Appuie sur Écouter. Écris la partie que tu entends.", noSound: "Je ne peux pas écouter",
+    recall: "Retrouve l'expression", starts: (a, n) => `Commence par « ${a} », ${n} ${n === 1 ? "mot" : "mots"}`, pick: "Quelle phrase est correcte ?", rule: "C'est quelle règle ?",
+    use: "À l'oral", useW: "Tu te souviens de l'expression ? Utilise-la dans ta propre phrase, vraie ou inventée.", useF: "Dis la phrase entière à voix haute. Puis fais ta propre phrase avec la même grammaire.",
+    reveal: "Voir l'expression", revealF: "Voir la phrase", useAgain: "Compare. Redis ta phrase et ajoute un détail.", used: "C'est réussi", notYet: "Pas encore",
   }
 };
 
@@ -145,10 +159,14 @@ function judge(given, accepted) {
 const letterHint = a => a.split(" ").map(w => w[0] + "·".repeat(Math.max(0, w.length - 1))).join("  ");
 
 /* ---------- spaced review ---------- */
-const STEPS = [0, 1, 3, 7, 14, 30, 60]; // days after reaching box n
+/* box n = the next checkpoint. Reviews land on day 1, 3, 7, 10, 15 and 30 after the first meeting, then every 60 days. */
+const DAYS = [0, 1, 3, 7, 10, 15, 30];
+const STEPS = [0, 1, 2, 4, 3, 5, 15, 60]; // days to wait after reaching box n
+const BADGES = [3, 7, 10, 15, 30], NEW_PER_DAY = 5;
+const practiceDays = () => new Set(S.log.map(x => x.d)).size;
 function stats() {
   let n = 0, l = 0, k = 0;
-  D.items.forEach(it => { const c = S.cards[it.id]; if (!c) n++; else if (c.b >= 4) k++; else l++; });
+  D.items.forEach(it => { const c = S.cards[it.id]; if (!c) n++; else if (c.b >= 5) k++; else l++; });
   return { n, l, k };
 }
 function buildSession(extra) {
@@ -162,7 +180,8 @@ function buildSession(extra) {
     if (q.length < 10) q = q.concat(fresh.slice(0, 10 - q.length));
   } else {
     q = due.slice(0, 10);
-    const room = Math.min(10 - q.length, 5);
+    const newToday = Object.values(S.cards).filter(c => c.n === t).length;
+    const room = Math.min(10 - q.length, NEW_PER_DAY - newToday);
     if (room > 0) q = q.concat(interleave(fresh).slice(0, room));
   }
   return shuffle(q);
@@ -174,11 +193,15 @@ function interleave(list) {
   return out;
 }
 function grade(it, result) { // result: "first" | "second" | "missed"
-  const c = S.cards[it.id] || { b: 0, seen: 0, miss: 0 };
+  const c = S.cards[it.id] || { b: 0, seen: 0, miss: 0, n: today() };
   c.seen++;
+  if (c.due && c.due > today()) { // extra practice before the due day: don't move the checkpoint
+    if (result === "missed") { c.miss++; c.due = addDays(today(), 1); }
+    S.cards[it.id] = c; return save();
+  }
   if (result === "first") c.b = Math.min(c.b + 1, STEPS.length - 1);
   else if (result === "second") c.b = Math.max(c.b, 1);
-  else { c.b = 1; c.miss++; }
+  else { c.b = Math.max(1, c.b - 2); c.miss++; }
   c.due = addDays(today(), result === "missed" ? 1 : STEPS[c.b]);
   S.cards[it.id] = c; save();
 }
@@ -210,6 +233,7 @@ function home() {
       <div class="stat"><b>${st.k}</b><span>${esc(L.known)}</span></div>
       <div class="stat"><b>${st.n}</b><span>${esc(L.newW)}</span></div>
     </div>
+    ${challengeHTML()}
     ${vids.length ? `<h2>${esc(L.videos)}</h2><div class="list">${vids.map(id => {
       const v = VID[id], done = (S.vids[id]?.done || []).length;
       return `<button class="tile" data-act="video" data-id="${id}">
@@ -220,6 +244,15 @@ function home() {
     <h2>${esc(L.myWords)}</h2>
     <button class="btn wide ghost" data-act="words">${esc(L.myWords)} · ${D.items.length}</button>
   </div>`;
+}
+
+function challengeHTML() {
+  const at = [0, 0, 0, 0, 0, 0, 0], n = practiceDays(), next = BADGES.find(b => b > n);
+  D.items.forEach(it => { const c = S.cards[it.id]; if (c && c.b >= 1 && c.b <= 6) at[c.b]++; });
+  return `<h2>${esc(L.chTitle)}</h2><div class="card ch"><p class="sub">${esc(L.chSub)}</p>
+    <div class="steps">${DAYS.slice(1).map((d, i) => `<div class="step${at[i + 1] ? " on" : ""}"><b>${esc(L.day(d))}</b><span>${esc(L.stage[i])}</span><i>${esc(L.wait(at[i + 1]))}</i></div>`).join("")}</div>
+    <div class="badges" aria-hidden="true">${BADGES.map(b => `<span class="badge${n >= b ? " got" : ""}">${b}</span>`).join("")}</div>
+    <p class="muted" style="margin:10px 0 0;font-size:.9rem">${esc(L.badge(n, next))}</p></div>`;
 }
 
 /* ---------- review session ---------- */
@@ -237,11 +270,17 @@ function progress() {
 }
 function nextCard() {
   if (Q.i >= Q.list.length) return speakStep();
-  const it = Q.list[Q.i], c = S.cards[it.id];
-  if (it.t === "fix") return cardFix(it);
-  if (!c && !Q.requeued.has(it.id)) return cardMeet(it);
-  if (!c || c.b <= 2) return cardChoose(it);
-  return cardType(it);
+  const it = Q.list[Q.i], c = S.cards[it.id], fix = it.t === "fix";
+  Q.label = "";
+  if (Q.requeued.has(it.id)) return fix ? cardFix(it) : cardChoose(it);
+  if (!c) return fix ? cardFix(it) : cardMeet(it);
+  let b = c.b;
+  if (c.due > today()) b = 1 + (Math.random() * 6 | 0);          // extra practice: any task
+  else if (b >= 1 && b <= 6) Q.label = L.day(DAYS[b]) + " · ";
+  if (b >= 7) b = 4 + (Math.random() * 3 | 0);                   // finished the 30 days: one of the harder tasks
+  // a new kind of task at every checkpoint, from recognising to using
+  if (fix) return [cardFix, cardPick, cardBuild, cardHearFix, cardFix, cardRule, cardUse][b](it);
+  return [cardChoose, cardChoose, cardBuild, cardHear, cardType, cardRecall, cardUse][b](it);
 }
 function finishCard(it, result, wrongGiven) {
   if (!Q.requeued.has(it.id)) {
@@ -292,9 +331,9 @@ function cardChoose(it) {
   mcScreen(it, L.choose, `<p class="ex">${exampleHTML(it, "blank")}</p><p class="mean">${esc(it.m)}</p>`, opts, ans, false, letterHint(it.ans[0]));
 }
 /* multiple choice: wrong → hint → second try; a second miss shows the answer */
-function mcScreen(it, kind, body, opts, right, practiceOnly, hint) {
+function mcScreen(it, kind, body, opts, right, practiceOnly, hint, helped) {
   let tries = 0;
-  app.innerHTML = `<div class="wrap fade">${progress()}<div class="kind">${esc(kind)}</div>
+  app.innerHTML = `<div class="wrap fade">${progress()}<div class="kind">${esc((Q.label || "") + kind)}</div>
     <div class="card">${body}<div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>
     <div id="fb"></div></div><div class="actions" id="act"></div></div>`;
   app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
@@ -305,7 +344,7 @@ function mcScreen(it, kind, body, opts, right, practiceOnly, hint) {
       b.classList.add("ok"); app.querySelectorAll(".opt").forEach(x => x.disabled = true);
       fb.innerHTML = `<div class="fb ok"><b>${esc(L.great)}</b> ${it.e ? esc(plain(it)) : ""} ${it.e ? sayBtn(plain(it)) : ""}</div>`;
       if (S.set.auto && it.e) speak(plain(it));
-      done(practiceOnly ? null : (tries === 1 ? "first" : "second"));
+      done(practiceOnly ? null : (tries === 1 && !helped ? "first" : "second"));
     } else {
       b.classList.add("no"); b.disabled = true;
       if (tries === 1) fb.innerHTML = `<div class="fb hint">${hint ? `${esc(L.tryAgain)} <b>${esc(hint)}</b>` : esc(L.tryAgain.replace(/[.:]\s*[^.:]*:$/, "."))}</div>`;
@@ -321,7 +360,7 @@ function mcScreen(it, kind, body, opts, right, practiceOnly, hint) {
     $("#nx").focus();
     $("#nx").onclick = () => {
       if (res === null) { // meaning check after a new card: counts as the first look
-        if (!S.cards[it.id]) { S.cards[it.id] = { b: 0, seen: 1, miss: 0, due: today() }; grade(it, tries === 1 ? "first" : "second"); }
+        if (!S.cards[it.id]) { S.cards[it.id] = { b: 0, seen: 0, miss: 0, n: today(), due: today() }; grade(it, tries === 1 ? "first" : "second"); }
         Q.done.push(it); if (tries === 1) Q.firstOk++; else Q.tricky.push({ it });
         Q.i++; return nextCard();
       }
@@ -330,15 +369,16 @@ function mcScreen(it, kind, body, opts, right, practiceOnly, hint) {
   }
 }
 function cardType(it) { typeScreen(it, L.type, `<p class="ex">${exampleHTML(it, "input")}</p><p class="mean">${esc(it.m)}</p>`, it.ans.map(a => [a]), () => letterHint(it.ans[0])); }
+const gapInput = it => `<input class="gap" data-k="0" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap" size="${Math.max(5, it.a[0].length)}">`;
 function cardFix(it) {
   const body = (it.w ? `<p class="was">${esc(L.lastTime)} <s>${esc(it.w)}</s></p>` : "") + `
-    <p class="ex">${esc(it.q).replace("___", `<input class="gap" data-k="0" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap" size="${Math.max(5, it.a[0].length)}">`)}</p>`;
+    <p class="ex">${esc(it.q).replace("___", gapInput(it))}</p>`;
   typeScreen(it, it.w ? L.fix : L.gram, body, [it.a], () => it.tip);
 }
 /* typing: hint after 1st miss, answer after 2nd. "Give me choices" turns it into multiple choice. */
-function typeScreen(it, kind, body, answers, hintFn) {
+function typeScreen(it, kind, body, answers, hintFn, field) {
   let tries = 0;
-  app.innerHTML = `<div class="wrap fade">${progress()}<div class="kind">${esc(kind)}</div>
+  app.innerHTML = `<div class="wrap fade">${progress()}<div class="kind">${esc((Q.label || "") + kind)}</div>
     <div class="card">${body}<div id="fb"></div></div>
     <div class="actions" id="act"><button class="btn ghost" id="ch">${esc(L.choices)}</button><button class="btn primary" id="ck">${esc(L.check)}</button></div></div>`;
   const inputs = [...app.querySelectorAll(".gap")];
@@ -347,28 +387,22 @@ function typeScreen(it, kind, body, answers, hintFn) {
   $("#ck").onclick = check;
   $("#ch").onclick = () => {
     const right = answers.map(a => String(a[0]).split("|")[0]).join(" … ");
-    const pool = it.t === "fix" ? shuffle(D.items.filter(x => x.t === "fix" && x.id !== it.id).map(x => x.a[0])).filter(x => x !== right && x.split(" ").length === right.split(" ").length && x.split("|")[0] === x) : distractors(it, 3, x => x.ans.join(" … "));
-    if (it.t === "fix") {
-      const base = ((it.q.match(/\(([^)/]+)\)/) || [])[1] || "").trim();   // "(know)" → "know": the typical wrong form
-      if (base && norm(base) !== norm(right)) pool.unshift(base);
-      if (pool.length < 2) pool.push(...shuffle(D.items.filter(x => x.t === "fix" && x.id !== it.id).map(x => x.a[0])).filter(x => x !== right && !pool.includes(x)));
-    }
-    const mine = it.t === "fix" && it.w && it.w !== "(empty)" ? it.w : pool[0];
-    const opts = shuffle([right, mine, pool[1] || pool[2]].filter(Boolean).filter((v, i, a) => a.findIndex(x => norm(x) === norm(v)) === i));
-    mcScreen(it, kind, body.replace(/<input[^>]*>/g, '<span class="blank">&nbsp;</span>'), opts, right, false, hintFn());
+    const wrong = it.t === "fix" ? wrongForms(it) : distractors(it, 2, field || (x => x.ans.join(" … ")));
+    const opts = shuffle([right, ...wrong.slice(0, 2)]);
+    mcScreen(it, kind, body.replace(/<input[^>]*>/g, '<span class="blank">&nbsp;</span>'), opts, right, false, hintFn(), true);
   };
   function check() {
     const res = inputs.map((inp, i) => judge(inp.value, answers[i] || answers[0]));
     const fb = $("#fb");
     if (res.every(r => r === "ok")) {
       inputs.forEach(i => { i.classList.add("ok"); i.readOnly = true; });
-      const full = it.t === "fix" ? it.q.replace("___", inputs[0].value) : plain(it);
+      const full = it.t === "fix" ? fullFix(it, inputs[0].value) : plain(it);
       fb.innerHTML = `<div class="fb ok"><b>${esc(L.great)}</b> ${esc(full)} ${sayBtn(full)}</div>`;
       if (S.set.auto) speak(full);
       return next(tries === 0 ? "first" : "second");
     }
     tries++;
-    if (res.some(r => r === "near") && tries === 1) { fb.innerHTML = `<div class="fb hint">${esc(L.almost)}</div>`; return; }
+    if (res.some(r => r === "near") && tries === 1) { fb.innerHTML = `<div class="fb hint">${esc(L.almost)}${it.t === "fix" ? " " + esc(it.tip) : ""}</div>`; return; }
     if (tries === 1) {
       fb.innerHTML = `<div class="fb hint">${esc(L.tryAgain)} <b>${esc(hintFn())}</b></div>`;
       const bad = inputs.find((_, i) => res[i] !== "ok"); bad?.select(); return;
@@ -386,6 +420,110 @@ function typeScreen(it, kind, body, answers, hintFn) {
     $("#act").innerHTML = `<button class="btn primary" id="nx">${esc(L.next)}</button>`;
     $("#nx").focus(); $("#nx").onclick = () => finishCard(it, res);
   }
+}
+
+/* ---------- the other checkpoint tasks ---------- */
+/* a grammar card as a finished sentence: "If I ___ (know)…" + "had known" → "If I had known…" */
+function fullFix(it, form) {
+  return it.q.replace("___", String(form).trim()).replace(/\s*\([^)]*\)/g, "").replace(/\s+'(ll|m|s|ve|re|d)\b/g, "'$1").replace(/\s{2,}/g, " ").trim()
+    .replace(/(^|[.!?]\s+)([a-zà-ÿ])/g, (_, a, b) => a + b.toUpperCase());
+}
+const sentence = it => it.t === "fix" ? fullFix(it, it.a[0]) : plain(it);
+/* wrong options for a grammar card: her own old mistake, the bare verb, then other answers of the same length */
+function wrongForms(it) {
+  const ok = it.a.flatMap(a => String(a).split("|")).map(norm), right = it.a[0];
+  const base = ((it.q.match(/\(([a-z][^)/]*)\)/) || [])[1] || "").trim();
+  const verb = x => /\([a-z]/.test(x.q); // verb cards get verb forms, preposition cards get prepositions
+  const rest = shuffle(D.items.filter(x => x.t === "fix" && x.id !== it.id)).sort((x, y) => (verb(y) === verb(it)) - (verb(x) === verb(it))).map(x => x.a[0].split("|")[0]);
+  const len = s => s.split(" ").length, out = [];
+  [it.w && it.w !== "(empty)" ? it.w : "", base, ...rest.filter(x => len(x) === len(right)), ...rest].forEach(x => {
+    if (x && !ok.includes(norm(x)) && !out.some(o => norm(o) === norm(x))) out.push(x);
+  });
+  return out;
+}
+/* grammar, day 1: judge whole sentences */
+function cardPick(it) {
+  const right = sentence(it);
+  mcScreen(it, L.pick, "", shuffle([right, ...wrongForms(it).slice(0, 2).map(w => fullFix(it, w))]), right, false, it.tip);
+}
+/* grammar, day 15: name the rule behind a right sentence (the other rules are the least similar ones) */
+function cardRule(it) {
+  const bag = s => new Set(norm(s).split(" ").filter(w => w.length > 3)), mine = bag(it.tip);
+  const tips = [...new Set(D.items.filter(x => x.t === "fix" && x.tip !== it.tip).map(x => x.tip))]
+    .map(s => [s, [...bag(s)].filter(w => mine.has(w)).length]).sort((a, b) => a[1] - b[1]).filter((x, i, a) => x[1] === 0 || i < 4).map(x => x[0]);
+  if (tips.length < 2) return cardFix(it);
+  mcScreen(it, L.rule, `<p class="ex" style="margin-top:0">${esc(sentence(it))}</p>`, shuffle([it.tip, ...shuffle(tips).slice(0, 2)]), it.tip);
+}
+/* word order: tap the pieces */
+function cardBuild(it) {
+  const full = sentence(it), words = full.replace(/[.!?]+$/, "").split(/\s+/);
+  if (words.length < 4) return it.t === "fix" ? cardFix(it) : cardType(it);
+  const size = Math.ceil(words.length / 8), right = [];
+  for (let i = 0; i < words.length; i += size) right.push(words.slice(i, i + size).join(" "));
+  let order = shuffle(right.map((_, i) => i));
+  if (order.every((x, i) => x === i)) order.reverse();
+  let picked = [], tries = 0;
+  app.innerHTML = `<div class="wrap fade">${progress()}<div class="kind">${esc((Q.label || "") + L.build)}</div>
+    <div class="card"><p class="mean">${esc(it.t === "fix" ? L.buildSub : it.m)}</p>${it.t === "fix" ? "" : `<p class="muted" style="font-size:.9rem;margin:0">${esc(L.buildSub)}</p>`}
+      <div class="built" id="bl" aria-live="polite"></div><div class="pieces" id="pc"></div><div id="fb"></div></div>
+    <div class="actions" id="act"><button class="btn ghost" id="un">${esc(L.undo)}</button><button class="btn primary" id="ck">${esc(L.check)}</button></div></div>`;
+  const draw = () => {
+    $("#bl").textContent = picked.map(i => right[i]).join(" ") || " ";
+    $("#pc").innerHTML = order.map(i => `<button class="piece" data-i="${i}" ${picked.includes(i) ? "disabled" : ""}>${esc(right[i])}</button>`).join("");
+    $("#ck") && ($("#ck").disabled = picked.length < right.length);
+  };
+  $("#pc").onclick = e => { const b = e.target.closest(".piece"); if (b && !b.disabled) { picked.push(+b.dataset.i); draw(); } };
+  $("#un").onclick = () => { picked.pop(); draw(); };
+  $("#ck").onclick = () => {
+    if (picked.map(i => right[i]).join(" ") === right.join(" ")) return end("ok", `<b>${esc(L.great)}</b> ${esc(full)} ${sayBtn(full)}`, tries ? "second" : "first");
+    if (++tries === 1) { // keep the part that is right, put the rest back
+      let k = 0; while (right[picked[k]] === right[k]) k++;
+      picked = picked.slice(0, k); draw();
+      $("#fb").innerHTML = `<div class="fb hint">${esc(L.tryAgain)} <b>${esc(right.slice(0, k + 1).join(" "))} …</b></div>`; return;
+    }
+    end("show", `${esc(L.answerIs)} <b>${esc(full)}</b> ${sayBtn(full)}`, "missed");
+  };
+  function end(cls, html, res) {
+    $("#pc").innerHTML = ""; $("#fb").innerHTML = `<div class="fb ${cls}">${html}</div>`;
+    $("#act").innerHTML = `<button class="btn primary" id="nx">${esc(L.next)}</button>`;
+    $("#nx").focus(); $("#nx").onclick = () => finishCard(it, res);
+  }
+  draw();
+}
+/* dictation: hear the sentence, write the phrase. No sound → the same gap without audio */
+const canSpeak = () => "speechSynthesis" in window && voices.some(v => v.lang.slice(0, 2) === (D.voice || "en-GB").slice(0, 2));
+function hearScreen(it, gapHTML, answers, hint, plan) {
+  if (!canSpeak()) return plan(it);
+  typeScreen(it, L.listen, `<p class="mean">${esc(L.listenSub)}</p><div class="row">${sayBtn(sentence(it), L.hear)}<button class="say ns" id="ns">${esc(L.noSound)}</button></div><p class="ex">${gapHTML}</p>`, answers, hint);
+  $("#ns").onclick = () => plan(it);
+  speak(sentence(it));
+}
+function cardHear(it) { hearScreen(it, exampleHTML(it, "input"), it.ans.map(a => [a]), () => letterHint(it.ans[0]), cardType); }
+function cardHearFix(it) { hearScreen(it, esc(it.q.replace(/\s*\([^)]*\)/g, "")).replace("___", gapInput(it)), [it.a], () => it.tip, cardFix); }
+/* from meaning only: no sentence to lean on */
+function cardRecall(it) {
+  const c = it.c.replace(/^…\s*/, ""), core = c.replace(/^(an?|the|to|les?|la|une?|des)\s+|^l['’]/i, "");
+  const ok = [c, core, ...(it.ans.length === 1 ? [it.ans[0], it.ans[0].replace(/^(an?|the|to)\s+/i, "")] : [])];
+  typeScreen(it, L.recall, `<p class="ex" style="margin-top:0">${esc(it.m)}</p><p class="muted">${esc(L.starts(core[0], core.split(/\s+/).length))}</p><p class="ex"><input class="gap" data-k="0" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(L.recall)}" size="${Math.max(10, Math.min(24, c.length))}"></p>`,
+    [ok], () => letterHint(core), x => x.c);
+}
+/* day 30: use it in speech, compare with the model, say it again */
+function cardUse(it) {
+  const fix = it.t === "fix";
+  app.innerHTML = `<div class="wrap fade">${progress()}<div class="kind">${esc((Q.label || "") + L.use)}</div>
+    <div class="card"><p class="ex" style="margin-top:0">${esc(fix ? it.q.replace("___", "_____") : it.m)}</p><p><b>${esc(fix ? L.useF : L.useW)}</b></p>
+      <div class="row"><button class="btn small" id="r1">● ${esc(L.record)}</button><span id="o1"></span></div><div id="rv"></div></div>
+    <div class="actions" id="act"><button class="btn primary" id="sh">${esc(fix ? L.revealF : L.reveal)}</button></div></div>`;
+  $("#r1").onclick = () => toggleRec($("#r1"), $("#o1"));
+  $("#sh").onclick = () => {
+    if (rec && rec.state === "recording") rec.stop();
+    $("#rv").innerHTML = `<div class="fb show">${fix ? `<b>${esc(sentence(it))}</b><br>${esc(it.tip)}` : `<b>${esc(it.c)}</b><br>${exampleHTML(it, "mark")}`}<div class="row" style="margin-top:10px">${sayBtn(sentence(it), L.hear)}</div></div>
+      <p><b>${esc(L.useAgain)}</b></p><div class="row"><button class="btn small" id="r2">● ${esc(L.record)}</button><span id="o2"></span></div>`;
+    $("#r2").onclick = () => toggleRec($("#r2"), $("#o2"));
+    $("#act").innerHTML = `<button class="btn" id="ny">${esc(L.notYet)}</button><button class="btn primary" id="us">${esc(L.used)}</button>`;
+    const go = res => { if (rec && rec.state === "recording") rec.stop(); finishCard(it, res); };
+    $("#ny").onclick = () => go("missed"); $("#us").onclick = () => go("first");
+  };
 }
 
 /* ---------- speaking: model → own sentence → repeat with more ---------- */
@@ -436,7 +574,7 @@ function endScreen(spoke) {
   const report = `${D.name} · Word Room · ${day}: ${Q.firstOk}/${Q.total}\n` + (lines.length ? "Tricky:\n" + lines.join("\n") : "No mistakes!") + (spoke ? `\nSpoke: own sentence with "${spoke}"` : "");
   app.innerHTML = `<div class="wrap fade">${top(brand())}
     <h1>${esc(L.endTitle)}</h1><p class="sub">${esc(L.endScore(Q.firstOk, Q.total))}</p>
-    <div class="card">${Q.tricky.length ? `<p><b>${esc(L.tricky)}</b></p><div class="words">${Q.tricky.map(x => `<div class="w"><div><b>${esc(x.it.t === "fix" ? x.it.q.replace("___", x.it.a[0]) : x.it.c)}</b><span>${esc(x.it.t === "fix" ? x.it.tip : x.it.m)}</span></div></div>`).join("")}</div>` : `<p>${esc(L.noTricky)}</p>`}</div>
+    <div class="card">${Q.tricky.length ? `<p><b>${esc(L.tricky)}</b></p><div class="words">${Q.tricky.map(x => `<div class="w"><div><b>${esc(x.it.t === "fix" ? sentence(x.it) : x.it.c)}</b><span>${esc(x.it.t === "fix" ? x.it.tip : x.it.m)}</span></div></div>`).join("")}</div>` : `<p>${esc(L.noTricky)}</p>`}</div>
     <div class="actions"><button class="btn" id="cp">${esc(L.copy)}</button><button class="btn primary" data-act="home">${esc(L.home)}</button></div>
     <p class="muted center" id="cpm"></p></div>`;
   $("#cp").onclick = () => copy(report);
@@ -560,7 +698,7 @@ function words() {
     if (!l.length) return "";
     return `<h2>${esc(src)}</h2><div class="card words" style="padding:8px 18px">${l.map(i => {
       const b = S.cards[i.id]?.b || 0;
-      return `<div class="w"><div><b>${esc(i.c)}</b><span>${esc(i.m)}</span></div><span class="lvl" aria-hidden="true">${[1, 2, 3, 4].map(n => `<i class="${b >= n ? "on" : ""}"></i>`).join("")}</span>${sayBtn(plain(i), "")}</div>`;
+      return `<div class="w"><div><b>${esc(i.c)}</b><span>${esc(i.m)}</span></div><span class="lvl" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map(n => `<i class="${b >= n ? "on" : ""}"></i>`).join("")}</span>${sayBtn(plain(i), "")}</div>`;
     }).join("")}</div>`;
   }).join("");
   app.innerHTML = `<div class="wrap fade">${top(iconBtn("home", "back", L.back))}<h1>${esc(L.myWords)}</h1>
