@@ -3,6 +3,7 @@
   "ui": "en",
   "accent": "blue",
   "voice": "en-GB",
+  "newPerDay": 8,
   "videos": ["Rh8kUdyUO08", "skTCj4Ctq6Y", "EuP1_rL9vKQ"],
   "items": [
     {"t": "fix", "q": "What ___ (you / do) at this time yesterday?", "w": "did you do", "a": ["were you doing"], "tip": "In progress at an exact time in the past: were you + -ing.", "src": "Tense Studio", "d": "2026-10-20"},

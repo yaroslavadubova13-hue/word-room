@@ -181,7 +181,7 @@ function buildSession(extra) {
   } else {
     q = due.slice(0, 10);
     const newToday = Object.values(S.cards).filter(c => c.n === t).length;
-    const room = Math.min(10 - q.length, NEW_PER_DAY - newToday);
+    const room = Math.min(10 - q.length, (D.newPerDay || NEW_PER_DAY) - newToday);
     if (room > 0) q = q.concat(interleave(fresh).slice(0, room));
   }
   return shuffle(q);
