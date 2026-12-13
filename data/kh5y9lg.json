@@ -157,6 +157,12 @@
     {"c":"be ubiquitous","m":"be everywhere; you can find it in every place","e":"Coffee shops [[are ubiquitous]] in the city centre now.","src":"Coca-Cola & 12 Days","d":"2026-12-10"},
     {"c":"revert to the old recipe","m":"go back to how the food was made before","e":"Customers hated the new bread, so the bakery [[reverted to the old recipe]].","src":"Coca-Cola & 12 Days","d":"2026-12-10"},
     {"c":"pay a forfeit","m":"give or do something as a small punishment in a game","e":"In our card game, whoever loses a round [[pays a forfeit]] and makes the tea.","src":"Coca-Cola & 12 Days","d":"2026-12-10"},
-    {"c":"pronounce something excellent","m":"say officially that it is very good","e":"The food critic tried the soup and [[pronounced it excellent]].","src":"Coca-Cola & 12 Days","d":"2026-12-10"}
+    {"c":"pronounce something excellent","m":"say officially that it is very good","e":"The food critic tried the soup and [[pronounced it excellent]].","src":"Coca-Cola & 12 Days","d":"2026-12-10"},
+    {"t": "fix", "q": "If he hadn't ___ (wake) up late, he wouldn't have missed the bus.", "w": "woke", "a": ["woken"], "tip": "After had / hadn't, use the third form: wake, woke, ...", "src": "Black Friday & the Christmas Wishlist", "d": "2026-12-02"},
+    {"t": "fix", "q": "If he had trained every day, he would ___ (win) tomorrow's race.", "w": "won", "a": ["win"], "tip": "After would, use the base form. The race is still in the future.", "src": "Black Friday & the Christmas Wishlist", "d": "2026-12-02"},
+    {"t": "fix", "q": "If I ___ (catch) the earlier train, I wouldn't be here now.", "a": ["had caught", "'d caught"], "tip": "A different past, a different present: if + had + past participle, would + verb (now).", "src": "The other track", "d": "2026-12-13"},
+    {"t": "fix", "q": "If she had said yes, she ___ (live) in another city now.", "a": ["would be living", "'d be living", "would live", "'d live"], "tip": "The result is NOW: would be + -ing, or would + verb.", "src": "The other track", "d": "2026-12-13"},
+    {"t": "fix", "q": "I ___ (not / be) so tired now if I hadn't worked all weekend.", "a": ["wouldn't be", "would not be"], "tip": "The result is NOW: would not + be. The order of the two halves doesn't matter.", "src": "The other track", "d": "2026-12-13"},
+    {"t": "fix", "q": "If he ___ (not / learn) English, he wouldn't have this job now.", "a": ["hadn't learned", "hadn't learnt", "had not learned", "had not learnt"], "tip": "The condition is in the PAST: if + had not + past participle. No would after if.", "src": "The other track", "d": "2026-12-13"}
   ]
 }
