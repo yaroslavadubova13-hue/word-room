@@ -330,6 +330,9 @@
     {"t": "fix", "q": "Police found the car. She ___ (leave) her coat inside.", "a": ["had left", "'d left"], "tip": "Something that happened BEFORE another past event: past perfect (had + past participle).", "src": "Murder at Larkspur Manor", "d": "2026-11-14"},
     {"t": "fix", "q": "Thousands of volunteers ___ (search) for her for eleven days.", "a": ["searched"], "tip": "A finished action in the story: past simple.", "src": "Murder at Larkspur Manor", "d": "2026-11-14"},
     {"t": "fix", "q": "A musician recognised her in a hotel, where she ___ (stay) under a different name.", "a": ["was staying"], "tip": "In progress at that moment in the past: past continuous.", "src": "Murder at Larkspur Manor", "d": "2026-11-14"},
-    {"t": "fix", "q": "Right now, you ___ (read) about a famous mystery.", "a": ["are reading", "'re reading"], "tip": "Happening at this moment: present continuous.", "src": "Murder at Larkspur Manor", "d": "2026-11-14"}
+    {"t": "fix", "q": "Right now, you ___ (read) about a famous mystery.", "a": ["are reading", "'re reading"], "tip": "Happening at this moment: present continuous.", "src": "Murder at Larkspur Manor", "d": "2026-11-14"},
+    {"c": "get it over with", "m": "do an unpleasant thing now so you can stop worrying about it", "e": "I hate calling the bank, so I'll do it first thing tomorrow and [[get it over with]].", "src": "Our chat", "d": "2026-12-17"},
+    {"c": "it turned out (that)", "m": "we learned later that something was true", "e": "We booked the cheapest hotel, but [[it turned out]] to be the best one in town.", "src": "Our chat", "d": "2026-12-17"},
+    {"c": "run over a nail", "m": "drive a car over something on the road", "e": "I [[ran over a nail]] on the way to work and got a flat tyre.", "src": "Our chat", "d": "2026-12-17"}
   ]
 }
