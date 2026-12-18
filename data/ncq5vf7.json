@@ -331,6 +331,19 @@
     {"t": "fix", "q": "Right now, you ___ (read) about a famous mystery.", "a": ["are reading", "'re reading"], "tip": "Happening at this moment: present continuous.", "src": "Murder at Larkspur Manor", "d": "2026-11-14"},
     {"c": "get it over with", "m": "do an unpleasant thing now so you can stop worrying about it", "e": "I hate calling the bank, so I'll do it first thing tomorrow and [[get it over with]].", "src": "Our chat", "d": "2026-12-17"},
     {"c": "it turned out (that)", "m": "we learned later that something was true", "e": "We booked the cheapest hotel, but [[it turned out]] to be the best one in town.", "src": "Our chat", "d": "2026-12-17"},
-    {"c": "run over a nail", "m": "drive a car over something on the road", "e": "I [[ran over a nail]] on the way to work and got a flat tyre.", "src": "Our chat", "d": "2026-12-17"}
+    {"c": "run over a nail", "m": "drive a car over something on the road", "e": "I [[ran over a nail]] on the way to work and got a flat tyre.", "src": "Our chat", "d": "2026-12-17"},
+    {"c": "try it on", "m": "put on clothes in a shop to see if they're right", "e": "I like this jacket. Can I [[try it on]]?", "src": "Trip to the Christmas market", "d": "2026-12-18"},
+    {"c": "it suits you", "m": "it looks good on you", "e": "You should wear green more often. [[It]] really [[suits you]]!", "src": "Trip to the Christmas market", "d": "2026-12-18"},
+    {"c": "go well with", "m": "look or taste good together with something", "e": "These brown boots [[go well with]] your new coat.", "src": "Trip to the Christmas market", "d": "2026-12-18"},
+    {"c": "wrap it up", "m": "put paper around a present", "e": "It's a present for my colleague. Could you [[wrap it up]], please?", "src": "Trip to the Christmas market", "d": "2026-12-18"},
+    {"c": "topped with", "m": "with something on top", "e": "I ordered a waffle [[topped with]] fresh strawberries.", "src": "Trip to the Christmas market", "d": "2026-12-18"},
+    {"c": "a pinch of", "m": "a very small amount, between two fingers", "e": "The soup needs [[a pinch of]] salt.", "src": "Trip to the Christmas market", "d": "2026-12-18"},
+    {"c": "a sprig of", "m": "a small piece of a green plant", "e": "The waiter brought us lemonade with [[a sprig of]] mint.", "src": "Trip to the Christmas market", "d": "2026-12-18"},
+    {"c": "shake it with ice", "m": "mix a drink quickly in a closed cup with ice", "e": "To make iced coffee, pour the coffee into a jar and [[shake it with ice]].", "src": "Trip to the Christmas market", "d": "2026-12-18"},
+    {"t": "fix", "q": "If I ___ (live) near the sea, I'd swim every morning.", "a": ["lived"], "x": ["would live", "will live"], "tip": "Imaginary, about now: past simple after if, would in the other half.", "src": "Cherry conditionals", "d": "2026-12-18"},
+    {"t": "fix", "q": "If you had told me about the delay, I ___ (take) a later train yesterday.", "a": ["would have taken", "'d have taken", "could have taken", "might have taken"], "x": ["would take", "had taken"], "tip": "Both halves are in the past: would have + third form.", "src": "Cherry conditionals", "d": "2026-12-18"},
+    {"t": "fix", "q": "If we ___ (not / miss) the bus, we would have arrived on time.", "a": ["hadn't missed", "had not missed"], "x": ["wouldn't have missed", "haven't missed"], "tip": "A different past: had + third form after if. No would after if.", "src": "Cherry conditionals", "d": "2026-12-18"},
+    {"t": "fix", "q": "If I had set an alarm last night, I ___ (not / be) late now.", "a": ["wouldn't be", "would not be"], "x": ["won't be", "hadn't been"], "tip": "Past action, result now. Look at the word now: would + verb.", "src": "Cherry conditionals", "d": "2026-12-18"},
+    {"t": "fix", "q": "I don't speak Italian. If I ___ (speak) it, I'd have understood the waiter last night.", "a": ["spoke", "could speak"], "x": ["would speak", "will speak"], "tip": "It's true in general, not only last night: past simple after if.", "src": "Cherry conditionals", "d": "2026-12-18"}
   ]
 }
