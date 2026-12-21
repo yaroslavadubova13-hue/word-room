@@ -266,6 +266,9 @@
     {"t": "fix", "q": "If you had told me about the delay, I ___ (take) a later train yesterday.", "a": ["would have taken", "'d have taken", "could have taken", "might have taken"], "x": ["would take", "had taken"], "tip": "Both halves are in the past: would have + third form.", "src": "Cherry conditionals", "d": "2026-12-18"},
     {"t": "fix", "q": "If we ___ (not / miss) the bus, we would have arrived on time.", "a": ["hadn't missed", "had not missed"], "x": ["wouldn't have missed", "haven't missed"], "tip": "A different past: had + third form after if. No would after if.", "src": "Cherry conditionals", "d": "2026-12-18"},
     {"t": "fix", "q": "If I had set an alarm last night, I ___ (not / be) late now.", "a": ["wouldn't be", "would not be"], "x": ["won't be", "hadn't been"], "tip": "Past action, result now. Look at the word now: would + verb.", "src": "Cherry conditionals", "d": "2026-12-18"},
-    {"t": "fix", "q": "I don't speak Italian. If I ___ (speak) it, I'd have understood the waiter last night.", "a": ["spoke", "could speak"], "x": ["would speak", "will speak"], "tip": "It's true in general, not only last night: past simple after if.", "src": "Cherry conditionals", "d": "2026-12-18"}
+    {"t": "fix", "q": "I don't speak Italian. If I ___ (speak) it, I'd have understood the waiter last night.", "a": ["spoke", "could speak"], "x": ["would speak", "will speak"], "tip": "It's true in general, not only last night: past simple after if.", "src": "Cherry conditionals", "d": "2026-12-18"},
+    {"c": "suede boots", "m": "boots made of soft leather that feels like velvet", "e": "Don't wear your [[suede boots]] in the rain.", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "waterproof fabric", "m": "material that water can't go through", "e": "This jacket is made of [[waterproof fabric]], so you'll stay dry.", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "tie your shoelaces", "m": "make a knot or bow in the strings of your shoes", "e": "Wait a second, I need to [[tie my shoelaces]].", "src": "Our chat", "d": "2026-12-21"}
   ]
 }

@@ -4,7 +4,7 @@
   "accent": "blue",
   "voice": "en-GB",
   "newPerDay": 8,
-  "videos": ["Rh8kUdyUO08", "skTCj4Ctq6Y", "EuP1_rL9vKQ"],
+  "videos": ["Rh8kUdyUO08", "skTCj4Ctq6Y", "EuP1_rL9vKQ", "8KxL1itwI3Q"],
   "items": [
     {"t": "fix", "q": "What ___ (you / do) at this time yesterday?", "w": "did you do", "a": ["were you doing"], "tip": "In progress at an exact time in the past: were you + -ing.", "src": "Tense Studio", "d": "2026-10-20"},
     {"t": "fix", "q": "It's a long way to drive. How long ___? (it / take)", "w": "did you go", "a": ["did it take"], "tip": "How long did IT take? A past question: did + it + verb.", "src": "Tense Studio", "d": "2026-10-20"},
@@ -351,6 +351,21 @@
     {"c": "a wide variety of", "m": "many different kinds of", "e": "The new café has [[a wide variety of]] teas and cakes.", "src": "Our chat", "d": "2026-12-19"},
     {"c": "tech-savvy", "m": "good at using computers, phones and apps", "e": "My colleague is very [[tech-savvy]], so she always helps us with new apps.", "src": "Our chat", "d": "2026-12-19"},
     {"c": "a mischievous smile", "m": "a smile that shows you're planning a little trick or a joke", "e": "He hid my keys and looked at me with [[a mischievous smile]].", "src": "Our chat", "d": "2026-12-19"},
-    {"c": "a naughty puppy", "m": "a young dog that behaves badly (we also say this about children)", "e": "Our neighbours have [[a naughty puppy]] that steals everybody's socks.", "src": "Our chat", "d": "2026-12-19"}
+    {"c": "a naughty puppy", "m": "a young dog that behaves badly (we also say this about children)", "e": "Our neighbours have [[a naughty puppy]] that steals everybody's socks.", "src": "Our chat", "d": "2026-12-19"},
+    {"c": "can't complain", "m": "I'm fine; things are quite good (a relaxed answer to \"How are you?\")", "e": "\"How's work?\" \"Busy, but I [[can't complain]].\"", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "all good", "m": "everything is fine, there's no problem (informal)", "e": "\"Sorry I'm late!\" \"[[All good]], we haven't started yet.\"", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "have seen better days", "m": "be a bit tired, or old and in bad condition (often a joke)", "e": "My old suitcase [[has seen better days]], but it still works.", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "pretty much the same", "m": "almost the same; nothing important has changed", "e": "\"What's new?\" \"Not much, [[pretty much the same]] as last week.\"", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "an enduring friendship", "m": "a friendship that lasts for a very long time", "e": "They met at university, and it became [[an enduring friendship]].", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "be completely exhausted", "m": "be very, very tired", "e": "We walked around the city all day and [[were completely exhausted]] in the evening.", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "a festive table", "m": "a table with special food and decorations for a holiday", "e": "Candles and oranges look lovely on [[a festive table]].", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "soak the beans overnight", "m": "leave them in water for the whole night, so they get soft", "e": "[[Soak the beans overnight]], and they'll cook much faster.", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "a tin of condensed milk", "m": "a metal can of thick, sweet milk", "e": "For this cake you need biscuits, butter and [[a tin of condensed milk]].", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "play tic-tac-toe", "m": "play the game with X and O on nine squares (British: noughts and crosses)", "e": "We [[played tic-tac-toe]] on a napkin while we waited for our food.", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "a hard watch", "m": "a film or programme that is difficult to watch", "e": "The film is three hours long and very slow, so it's [[a hard watch]].", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "let it simmer", "m": "cook it slowly, so it almost boils but not quite", "e": "Add the tomatoes to the sauce and [[let it simmer]] for twenty minutes.", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "on a low heat", "m": "with the cooker turned down, so the food cooks slowly", "e": "Melt the chocolate [[on a low heat]], or it will burn.", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "on a medium heat", "m": "with the cooker not too hot and not too cool", "e": "Fry the onions [[on a medium heat]] until they're golden.", "src": "Our chat", "d": "2026-12-21"},
+    {"c": "on a high heat", "m": "with the cooker turned up, so the food cooks fast", "e": "Boil the water [[on a high heat]], then add the pasta.", "src": "Our chat", "d": "2026-12-21"}
   ]
 }

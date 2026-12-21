@@ -69,5 +69,28 @@
       "Tell me about a road trip or journey you remember. What surprised you?",
       "What is driving like in your city? Would a visitor find it calm or chaotic?"
     ]
+  },
+  "8KxL1itwI3Q": {
+    "title": "How to wrap a tricky present",
+    "topic": "Christmas",
+    "minutes": 3,
+    "gaps": [
+      {"p": 9.7, "line": "How to get this bear to its recipient, ___.", "a": ["wrapped"]},
+      {"p": 23.9, "line": "Just one piece of packing ___.", "a": ["tape"]},
+      {"p": 46.4, "line": "Use some of your invisible double-___ tape.", "a": ["sided"]},
+      {"p": 51.8, "line": "Use the tape to hold these in ___.", "a": ["place"]},
+      {"p": 56.3, "line": "Apply the belly band. We ___ it in.", "a": ["fold"]},
+      {"p": 62.9, "line": "Wrapping doesn't have to be a giant ___.", "a": ["challenge"]},
+      {"p": 72.5, "line": "Pull that ___.", "a": ["tight"]},
+      {"p": 85.7, "line": "Maybe a ___ or two or three.", "a": ["ribbon"]},
+      {"p": 88.9, "line": "This is ready to go ___ the tree.", "a": ["under"]},
+      {"p": 116.9, "line": "Put this ___ the edge there.", "a": ["along"]},
+      {"p": 168.2, "line": "Don't forget to ___ the end.", "a": ["wrap"]},
+      {"p": 178.6, "line": "Another clever and simple way to wrap a rather ___ present.", "a": ["challenging"]}
+    ],
+    "say": [
+      "Explain to a friend how to wrap a box, step by step. Use fold, tape, ribbon and tight.",
+      "Which is better for a present: beautiful paper or a simple bag? Say why."
+    ]
   }
 }
