@@ -346,6 +346,11 @@
     {"t": "fix", "q": "If you had told me about the delay, I ___ (take) a later train yesterday.", "a": ["would have taken", "'d have taken", "could have taken", "might have taken"], "x": ["would take", "had taken"], "tip": "Both halves are in the past: would have + third form.", "src": "Cherry conditionals", "d": "2026-12-18"},
     {"t": "fix", "q": "If we ___ (not / miss) the bus, we would have arrived on time.", "a": ["hadn't missed", "had not missed"], "x": ["wouldn't have missed", "haven't missed"], "tip": "A different past: had + third form after if. No would after if.", "src": "Cherry conditionals", "d": "2026-12-18"},
     {"t": "fix", "q": "If I had set an alarm last night, I ___ (not / be) late now.", "a": ["wouldn't be", "would not be"], "x": ["won't be", "hadn't been"], "tip": "Past action, result now. Look at the word now: would + verb.", "src": "Cherry conditionals", "d": "2026-12-18"},
-    {"t": "fix", "q": "I don't speak Italian. If I ___ (speak) it, I'd have understood the waiter last night.", "a": ["spoke", "could speak"], "x": ["would speak", "will speak"], "tip": "It's true in general, not only last night: past simple after if.", "src": "Cherry conditionals", "d": "2026-12-18"}
+    {"t": "fix", "q": "I don't speak Italian. If I ___ (speak) it, I'd have understood the waiter last night.", "a": ["spoke", "could speak"], "x": ["would speak", "will speak"], "tip": "It's true in general, not only last night: past simple after if.", "src": "Cherry conditionals", "d": "2026-12-18"},
+    {"c": "humiliate someone in public", "m": "make someone feel stupid or ashamed in front of other people", "e": "A good manager never [[humiliates someone in public]]. She gives feedback in private.", "src": "Our chat", "d": "2026-12-19"},
+    {"c": "a wide variety of", "m": "many different kinds of", "e": "The new café has [[a wide variety of]] teas and cakes.", "src": "Our chat", "d": "2026-12-19"},
+    {"c": "tech-savvy", "m": "good at using computers, phones and apps", "e": "My colleague is very [[tech-savvy]], so she always helps us with new apps.", "src": "Our chat", "d": "2026-12-19"},
+    {"c": "a mischievous smile", "m": "a smile that shows you're planning a little trick or a joke", "e": "He hid my keys and looked at me with [[a mischievous smile]].", "src": "Our chat", "d": "2026-12-19"},
+    {"c": "a naughty puppy", "m": "a young dog that behaves badly (we also say this about children)", "e": "Our neighbours have [[a naughty puppy]] that steals everybody's socks.", "src": "Our chat", "d": "2026-12-19"}
   ]
 }
