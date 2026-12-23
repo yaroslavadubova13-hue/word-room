@@ -199,6 +199,8 @@
     {"t": "fix", "q": "The road was wet in the morning, because it ___ (rain) all night.", "a": ["had been raining", "'d been raining", "had rained", "'d rained"], "x": ["has been raining", "is raining"], "tip": "A long action before a moment in the past: had been + -ing.", "src": "The night train", "d": "2026-12-19"},
     {"t": "fix", "q": "Ticket prices ___ (rise) since January.", "a": ["have been rising", "'ve been rising", "have risen", "'ve risen"], "x": ["are rising", "rise"], "tip": "Since January = it started then and it's still true.", "src": "The night train", "d": "2026-12-19"},
     {"t": "fix", "q": "___ (we / book) earlier, we would have got better seats. (formal, without if)", "a": ["Had we booked"], "x": ["We had booked", "Did we book"], "tip": "Formal third conditional: no if, and had goes first.", "src": "The night train", "d": "2026-12-19"},
-    {"t": "fix", "q": "If I ___ (be) better with maps, we wouldn't have got lost yesterday.", "a": ["were", "was"], "x": ["would be", "am"], "tip": "How I always am (past simple after if) + a result in the past.", "src": "The night train", "d": "2026-12-19"}
+    {"t": "fix", "q": "If I ___ (be) better with maps, we wouldn't have got lost yesterday.", "a": ["were", "was"], "x": ["would be", "am"], "tip": "How I always am (past simple after if) + a result in the past.", "src": "The night train", "d": "2026-12-19"},
+    {"c": "a snake-oil seller", "m": "a person who sells something useless and promises it works wonders", "e": "He promised I'd speak perfect Spanish in three days. What [[a snake-oil seller]]!", "src": "Our chat", "d": "2026-12-22"},
+    {"c": "tech-savvy", "m": "good at using computers, phones and apps", "e": "My colleague is very [[tech-savvy]], so she always helps us with new apps.", "src": "Our chat", "d": "2026-12-22"}
   ]
 }
