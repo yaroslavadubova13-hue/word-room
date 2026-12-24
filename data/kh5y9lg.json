@@ -237,6 +237,10 @@
     {"c": "roll out the dough", "m": "make it flat and thin before you bake it", "e": "[[Roll out the dough]] and cut it into stars.", "src": "Food for thought", "d": "2026-12-23"},
     {"c": "dust it with icing sugar", "m": "cover it lightly with very fine white sugar", "e": "When the cake is cold, [[dust it with icing sugar]].", "src": "Food for thought", "d": "2026-12-23"},
     {"c": "drizzle the icing over the rolls", "m": "pour the sweet sugar mixture on them in thin lines", "e": "Wait ten minutes, then [[drizzle the icing over the rolls]].", "src": "Food for thought", "d": "2026-12-23"},
-    {"c": "chill the dessert in the fridge", "m": "make it cold before you eat it", "e": "[[Chill the dessert in the fridge]] for two hours before the guests arrive.", "src": "Food for thought", "d": "2026-12-23"}
+    {"c": "chill the dessert in the fridge", "m": "make it cold before you eat it", "e": "[[Chill the dessert in the fridge]] for two hours before the guests arrive.", "src": "Food for thought", "d": "2026-12-23"},
+    {"c": "produce saliva", "m": "make the liquid that you have in your mouth", "e": "Your mouth starts to [[produce saliva]] when you smell fresh bread.", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "a mouthwatering smell", "m": "a smell so good that you want to eat immediately", "e": "There was [[a mouthwatering smell]] coming from the bakery.", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "shredded coconut", "m": "a white tropical fruit cut into very thin, small pieces", "e": "Roll the chocolate balls in [[shredded coconut]].", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "cod and chips", "m": "a popular British dish: a large white sea fish with fried potatoes", "e": "We ate [[cod and chips]] on a bench by the sea.", "src": "Our chat", "d": "2026-12-24"}
   ]
 }

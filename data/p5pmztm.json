@@ -391,6 +391,16 @@
     {"t": "fix", "q": "There were ___ fifty people at the concert. I didn't count them.", "a": ["roughly", "about", "around"], "x": ["or so", "kind of"], "tip": "Not an exact number: this word goes before it.", "src": "Food for thought", "d": "2026-12-23"},
     {"t": "fix", "q": "The jacket isn't really blue. It's a ___ (green) blue.", "a": ["greenish", "greeny"], "x": ["greenly", "greened"], "tip": "Not exactly this colour: add -ish to the adjective.", "src": "Food for thought", "d": "2026-12-23"},
     {"t": "fix", "q": "The chips were too ___ (oil), so I left half of them.", "a": ["oily"], "x": ["oilish", "oil"], "tip": "Make an adjective from the noun: add -y.", "src": "Food for thought", "d": "2026-12-23"},
-    {"t": "fix", "q": "I can't describe this fruit well. It looks ___ of like a small melon.", "a": ["sort", "kind"], "x": ["bit", "piece"], "tip": "Two phrases mean \"not exactly\": s… of, k… of.", "src": "Food for thought", "d": "2026-12-23"}
+    {"t": "fix", "q": "I can't describe this fruit well. It looks ___ of like a small melon.", "a": ["sort", "kind"], "x": ["bit", "piece"], "tip": "Two phrases mean \"not exactly\": s… of, k… of.", "src": "Food for thought", "d": "2026-12-23"},
+    {"c": "do some research", "m": "look for information to learn more about something (not \"make a research\")", "e": "I always [[do some research]] before I book a hotel.", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "absolutely fabulous", "m": "extremely good, wonderful", "e": "The view from our balcony was [[absolutely fabulous]].", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "put another log on the fire", "m": "add a thick piece of wood to keep the fire going", "e": "It's getting cold in the cabin. Could you [[put another log on the fire]]?", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "exhaust someone", "m": "make someone very, very tired", "e": "Long meetings always [[exhaust me]].", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "sunflower seeds", "m": "small seeds of a tall yellow flower, eaten as a snack or added to bread", "e": "I like bread with [[sunflower seeds]] on top.", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "have butterfingers", "m": "often drop things (informal)", "e": "I [[have butterfingers]] today. That's the second cup I've dropped!", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "be all thumbs", "m": "be bad at doing careful things with your hands (British: all fingers and thumbs)", "e": "My brother [[is all thumbs]], so I always wrap the presents.", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "a total klutz", "m": "a very clumsy person who often drops or breaks things (informal, American)", "e": "I'm [[a total klutz]]. I've just spilled coffee on my laptop.", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "pierce a hole in", "m": "make a small hole with something sharp", "e": "[[Pierce a hole in]] the lid before you put the box in the microwave.", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "it's not rocket science", "m": "it isn't difficult to do or understand", "e": "You can learn to make pancakes. [[It's not rocket science]]!", "src": "Our chat", "d": "2026-12-24"}
   ]
 }

@@ -312,6 +312,10 @@
     {"t": "fix", "q": "You can borrow my bike ___ you bring it back tonight.", "a": ["provided", "providing", "provided that", "as long as", "if"], "x": ["unless", "otherwise"], "tip": "It means \"only if\". The next verb stays in the present.", "src": "Food for thought", "d": "2026-12-23"},
     {"t": "fix", "q": "Book a table now, ___ we'll have to wait outside.", "a": ["otherwise", "or"], "x": ["unless", "provided"], "tip": "It means \"because if we don't\".", "src": "Food for thought", "d": "2026-12-23"},
     {"t": "fix", "q": "My phone rang ___ the film, so I missed the best part.", "a": ["during"], "x": ["while", "for"], "tip": "Look at the next words: a noun, not a subject + verb.", "src": "Food for thought", "d": "2026-12-23"},
-    {"t": "fix", "q": "She finished the race, ___ she was really tired.", "a": ["although", "though", "even though", "but"], "x": ["however", "despite"], "tip": "A surprising contrast inside one sentence, before a subject + verb.", "src": "Food for thought", "d": "2026-12-23"}
+    {"t": "fix", "q": "She finished the race, ___ she was really tired.", "a": ["although", "though", "even though", "but"], "x": ["however", "despite"], "tip": "A surprising contrast inside one sentence, before a subject + verb.", "src": "Food for thought", "d": "2026-12-23"},
+    {"c": "roll out the dough", "m": "make it flat and thin before you bake it", "e": "[[Roll out the dough]] and cut it into stars.", "src": "Food for thought", "d": "2026-12-24"},
+    {"c": "dust it with icing sugar", "m": "cover it lightly with very fine white sugar", "e": "When the cake is cold, [[dust it with icing sugar]].", "src": "Food for thought", "d": "2026-12-24"},
+    {"c": "drizzle the icing over the rolls", "m": "pour the sweet sugar mixture on them in thin lines", "e": "Wait ten minutes, then [[drizzle the icing over the rolls]].", "src": "Food for thought", "d": "2026-12-24"},
+    {"c": "chill the dessert in the fridge", "m": "make it cold before you eat it", "e": "[[Chill the dessert in the fridge]] for two hours before the guests arrive.", "src": "Food for thought", "d": "2026-12-24"}
   ]
 }
