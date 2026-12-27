@@ -241,6 +241,17 @@
     {"c": "produce saliva", "m": "make the liquid that you have in your mouth", "e": "Your mouth starts to [[produce saliva]] when you smell fresh bread.", "src": "Our chat", "d": "2026-12-24"},
     {"c": "a mouthwatering smell", "m": "a smell so good that you want to eat immediately", "e": "There was [[a mouthwatering smell]] coming from the bakery.", "src": "Our chat", "d": "2026-12-24"},
     {"c": "shredded coconut", "m": "a white tropical fruit cut into very thin, small pieces", "e": "Roll the chocolate balls in [[shredded coconut]].", "src": "Our chat", "d": "2026-12-24"},
-    {"c": "cod and chips", "m": "a popular British dish: a large white sea fish with fried potatoes", "e": "We ate [[cod and chips]] on a bench by the sea.", "src": "Our chat", "d": "2026-12-24"}
+    {"c": "cod and chips", "m": "a popular British dish: a large white sea fish with fried potatoes", "e": "We ate [[cod and chips]] on a bench by the sea.", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "bring it to the boil", "m": "heat it until it starts to bubble", "e": "Pour in the water, [[bring it to the boil]] and add the rice.", "src": "Food for thought", "d": "2026-12-27"},
+    {"c": "a pinch of salt", "m": "a very small amount, as much as you hold between two fingers", "e": "Even a chocolate cake needs [[a pinch of salt]].", "src": "Food for thought", "d": "2026-12-27"},
+    {"t": "fix", "q": "You can borrow my bike ___ you bring it back tonight.", "a": ["provided", "providing", "provided that", "as long as", "if"], "x": ["unless", "otherwise"], "tip": "It means \"only if\". The next verb stays in the present.", "src": "Food for thought", "d": "2026-12-27"},
+    {"t": "fix", "q": "Book a table now, ___ we'll have to wait outside.", "a": ["otherwise", "or"], "x": ["unless", "provided"], "tip": "It means \"because if we don't\".", "src": "Food for thought", "d": "2026-12-27"},
+    {"t": "fix", "q": "My phone rang ___ the film, so I missed the best part.", "a": ["during"], "x": ["while", "for"], "tip": "Look at the next words: a noun, not a subject + verb.", "src": "Food for thought", "d": "2026-12-27"},
+    {"t": "fix", "q": "She finished the race, ___ she was really tired.", "a": ["although", "though", "even though", "but"], "x": ["however", "despite"], "tip": "A surprising contrast inside one sentence, before a subject + verb.", "src": "Food for thought", "d": "2026-12-27"},
+    {"t": "fix", "q": "Add the pasta ___ the water is boiling.", "a": ["once", "when", "as soon as", "after", "if", "while"], "x": ["until", "unless"], "tip": "First the water boils, then you add the pasta. This word means \"after this happens\".", "src": "Food for thought", "d": "2026-12-27"},
+    {"t": "fix", "q": "Leave the cake in the tin ___ it is completely cold, then take it out.", "a": ["until", "till"], "x": ["while", "unless"], "tip": "The action continues up to this moment and then stops.", "src": "Food for thought", "d": "2026-12-27"},
+    {"t": "fix", "q": "I've packed an umbrella ___ it rains later.", "a": ["in case"], "x": ["if", "unless"], "tip": "You do it now because something might happen later. Two words.", "src": "Food for thought", "d": "2026-12-27"},
+    {"t": "fix", "q": "The light comes on ___ you open the door.", "a": ["if", "when", "whenever", "once", "as soon as", "every time"], "x": ["in case", "so that"], "tip": "One thing makes the other happen. It isn't a plan for a possible problem.", "src": "Food for thought", "d": "2026-12-27"},
+    {"t": "fix", "q": "You can't get in ___ you have a ticket.", "a": ["unless"], "x": ["if", "as long as"], "tip": "It means \"if you don't\". The verb after it is positive.", "src": "Food for thought", "d": "2026-12-27"}
   ]
 }
