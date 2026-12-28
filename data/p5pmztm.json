@@ -401,6 +401,17 @@
     {"c": "be all thumbs", "m": "be bad at doing careful things with your hands (British: all fingers and thumbs)", "e": "My brother [[is all thumbs]], so I always wrap the presents.", "src": "Our chat", "d": "2026-12-24"},
     {"c": "a total klutz", "m": "a very clumsy person who often drops or breaks things (informal, American)", "e": "I'm [[a total klutz]]. I've just spilled coffee on my laptop.", "src": "Our chat", "d": "2026-12-24"},
     {"c": "pierce a hole in", "m": "make a small hole with something sharp", "e": "[[Pierce a hole in]] the lid before you put the box in the microwave.", "src": "Our chat", "d": "2026-12-24"},
-    {"c": "it's not rocket science", "m": "it isn't difficult to do or understand", "e": "You can learn to make pancakes. [[It's not rocket science]]!", "src": "Our chat", "d": "2026-12-24"}
+    {"c": "it's not rocket science", "m": "it isn't difficult to do or understand", "e": "You can learn to make pancakes. [[It's not rocket science]]!", "src": "Our chat", "d": "2026-12-24"},
+    {"c": "put it in the freezer", "m": "keep food in a very cold place so it turns to ice and lasts for months", "e": "If you can't eat all the bread, [[put it in the freezer]].", "src": "Our chat", "d": "2026-12-28"},
+    {"c": "the bane of my existence", "m": "something that annoys me again and again (often a joke)", "e": "This printer never works. It's [[the bane of my existence]]!", "src": "Our chat", "d": "2026-12-28"},
+    {"c": "persuade someone to", "m": "make someone agree to do something by giving good reasons", "e": "I finally [[persuaded my friend to]] try Korean food.", "src": "Our chat", "d": "2026-12-28"},
+    {"c": "a posh accent", "m": "a way of speaking that sounds upper-class", "e": "The waiter had such [[a posh accent]] that I felt like a guest in a palace.", "src": "Our chat", "d": "2026-12-28"},
+    {"c": "adjust to the speed", "m": "slowly get used to how fast something is", "e": "At first the podcast was too fast, but after a week I [[adjusted to the speed]].", "src": "Our chat", "d": "2026-12-28"},
+    {"c": "cook from scratch", "m": "make a meal with fresh ingredients, not ready-made food", "e": "I'm too busy to [[cook from scratch]] every evening.", "src": "Your cooking personality", "d": "2026-12-28"},
+    {"c": "reheat the soup", "m": "make cold cooked soup hot again", "e": "You can [[reheat the soup]] in the microwave for two minutes.", "src": "Your cooking personality", "d": "2026-12-28"},
+    {"c": "eat the leftovers", "m": "eat the food that nobody finished at an earlier meal", "e": "We made too much pasta, so tomorrow we'll [[eat the leftovers]].", "src": "Your cooking personality", "d": "2026-12-28"},
+    {"c": "get a takeaway", "m": "buy a hot meal from a restaurant and eat it at home", "e": "Nobody wants to cook tonight. Let's [[get a takeaway]]!", "src": "Your cooking personality", "d": "2026-12-28"},
+    {"t": "fix", "q": "I didn't expect ___ so fast! (they / speak)", "w": "that they speak", "a": ["them to speak", "that they would speak", "they would speak", "that they'd speak", "they'd speak"], "tip": "expect + person + to do: I expected him to call.", "src": "Our chat", "d": "2026-12-28"},
+    {"t": "fix", "q": "They talk so fast that I can't keep ___ the conversation.", "w": "the pace", "a": ["up with"], "tip": "Two little words after keep: go at the same speed as someone or something.", "src": "Our chat", "d": "2026-12-28"}
   ]
 }
